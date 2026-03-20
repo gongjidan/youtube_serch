@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TrendyTubes - 인기 영상 탐색기</title>
+  
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background Elements -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="app-container glass-panel">
+    
+    <!-- Top Header -->
+    <header class="header">
+      <div class="logo">
+        <i class="fa-solid fa-play-circle gradient-text"></i>
+        <h1 class="gradient-text">TrendyTubes</h1>
+      </div>
+      <div class="search-bar">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" placeholder="영상 검색 (준비 중)..." disabled />
+      </div>
+      <div class="user-profile">
+        <img src="https://i.pravatar.cc/100?img=11" alt="User" />
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Filter Bar Area -->
+      <section class="filter-section glass-panel">
+        
+        <!-- Category Filters -->
+        <div class="category-filters" id="category-container">
+          <button class="category-btn active" data-category="All">전체</button>
+          <button class="category-btn" data-category="Music">음악</button>
+          <button class="category-btn" data-category="Gaming">게임</button>
+          <button class="category-btn" data-category="Entertainment">엔터테인먼트</button>
+          <button class="category-btn" data-category="News">뉴스</button>
+          <button class="category-btn" data-category="Education">교육</button>
+        </div>
+
+        <!-- Subscriber Filter Range -->
+        <div class="subscriber-filter">
+          <div class="slider-header">
+            <label><i class="fa-solid fa-users"></i> 최소 구독자 수 필터:</label>
+            <span id="sub-count-display">0명</span>
+          </div>
+          <input 
+            type="range" 
+            id="subscriber-slider" 
+            min="0" 
+            max="10000000" 
+            step="100000" 
+            value="0"
+          >
+          <div class="slider-labels">
+            <span>0</span>
+            <span>1M</span>
+            <span>5M</span>
+            <span>10M+</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video Grid -->
+      <section class="video-grid" id="video-grid">
+        <!-- JS가 여기에 비디오 카드를 렌더링합니다 -->
+      </section>
+      
+      <!-- Empty State / Loading State -->
+      <div class="loading-state" id="loading-state">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <p>인기 영상을 불러오는 중입니다...</p>
+      </div>
+      
+      <div class="empty-state" id="empty-state" style="display: none;">
+        <i class="fa-solid fa-box-open"></i>
+        <p>조건에 맞는 영상이 없습니다.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Video Details Modal -->
+  <div class="modal-overlay" id="video-modal">
+    <div class="modal-content glass-panel">
+      <button class="modal-close" id="modal-close-btn"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body">
+        <h2 id="modal-title" class="modal-title"></h2>
+        
+        <div class="modal-stats-row">
+          <div class="modal-stat-box">
+            <i class="fa-solid fa-thumbs-up" style="color: var(--primary-color);"></i>
+            <span id="modal-likes">0</span>
+            <small>좋아요</small>
+          </div>
+          <div class="modal-stat-box">
+            <i class="fa-solid fa-comments" style="color: var(--secondary-color);"></i>
+            <span id="modal-comments">0</span>
+            <small>댓글</small>
+          </div>
+        </div>
+
+        <h3 class="trend-title"><i class="fa-solid fa-chart-line"></i> 최근 조회수 추이 (예상치)</h3>
+        <div class="trend-stats">
+          <div class="trend-item">
+            <span>24시간 동안</span>
+            <strong id="trend-24h" style="color: var(--primary-color)">0회</strong>
+          </div>
+          <div class="trend-item">
+            <span>7일 동안</span>
+            <strong id="trend-7d" style="color: var(--secondary-color)">0회</strong>
+          </div>
+          <div class="trend-item">
+            <span>30일 동안</span>
+            <strong id="trend-30d" style="color: var(--accent-color)">0회</strong>
+          </div>
+        </div>
+        <p class="modal-notice">* 안내: YouTube Data API 제약으로 인해 표시되는 과거 추이는 총 조회수와 기간에 비례해 모델링된 추정치입니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
